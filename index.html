@@ -33,14 +33,14 @@
         <h2>MIB_Addon_Pack (v1.31)</h2>
         <p>Központi keretrendszer és egységes felületkezelő a MIB addon családhoz.</p>
       </div>
-      <a class="btn" data-file="MIB_Addon_Pack" href="#">Letöltés (.zip)</a>
+      <a class="btn" data-key="addon_pack" data-exact="MIB_Addon_Pack.v1.31.zip" href="#">Letöltés (.zip)</a>
     </div>
     <div class="card">
       <div>
         <h2>MIB_Amp (v1.30)</h2>
         <p>Klasszikus Winamp stílusú zenelejátszó WoW-hoz, ping-pong LCD kijelzővel, Mini móddal, YouTube Music és Spotify támogatással.</p>
       </div>
-      <a class="btn" data-file="MIB_Amp.v" href="#">Letöltés (.zip)</a>
+      <a class="btn" data-key="mib_amp.v" data-exact="MIB_Amp.v1.30.zip" href="#">Letöltés (.zip)</a>
     </div>
     <div class="card">
       <div>
@@ -48,8 +48,8 @@
         <p>Háttérben futó Windows kísérőprogram és telepítő a YouTube Music / Spotify vezérléséhez és az élő LCD sávhoz.</p>
       </div>
       <div>
-        <a class="btn" data-file="MIB-Amp-Bridge" href="#">Bridge Letöltése (.exe)</a>
-        <a class="btn btn-sec" data-file="MASetup" href="#">MASetup Telepítő (.exe)</a>
+        <a class="btn" data-key="bridge" data-exact="MIB-Amp-Bridge.exe" href="#">Bridge Letöltése (.exe)</a>
+        <a class="btn btn-sec" data-key="masetup" data-exact="MASetup.exe" href="#">MASetup Telepítő (.exe)</a>
       </div>
     </div>
   </main>
@@ -57,26 +57,25 @@
     <a id="rel-all" href="#">Összes kiadás és verzió megtekintése &rarr;</a>
   </div>
   <footer>&copy; 2026 MIB Addons &bull; GitHub Pages HTTPS</footer>
-    <script>
-    const proto = "https:" + "//";
-    const gh = proto + "github." + "com";
-    const api = proto + "api.github." + "com";
-    const relPage = gh + "/Hkl970/MIB-Addons/releases";
-    document.getElementById("rel-all").href = relPage;
+  <script>
+    const sl = String.fromCharCode(47, 47);
+    const gh = location.protocol + sl + ["github", "com"].join(".");
+    const api = location.protocol + sl + ["api", "github", "com"].join(".");
+    const base = gh + "/Hkl970/MIB-Addons/releases";
+    document.getElementById("rel-all").href = base;
+
+    document.querySelectorAll("a[data-exact]").forEach(a => {
+      a.href = base + "/download/v1.0.1/" + a.getAttribute("data-exact");
+    });
 
     fetch(api + "/repos/Hkl970/MIB-Addons/releases")
       .then(r => r.json())
       .then(list => {
         const assets = (list && list[0] && list[0].assets) ? list[0].assets : [];
-        document.querySelectorAll("a[data-file]").forEach(a => {
-          const key = a.getAttribute("data-file").toLowerCase();
+        document.querySelectorAll("a[data-key]").forEach(a => {
+          const key = a.getAttribute("data-key");
           const match = assets.find(x => x.name.toLowerCase().includes(key));
-          a.href = match ? match.browser_download_url : relPage;
-        });
-      })
-      .catch(() => {
-        document.querySelectorAll("a[data-file]").forEach(a => {
-          a.href = relPage;
+          if (match) a.href = match.browser_download_url;
         });
       });
   </script>
