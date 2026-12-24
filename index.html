@@ -57,25 +57,26 @@
     <a id="rel-all" href="#">Összes kiadás és verzió megtekintése &rarr;</a>
   </div>
   <footer>&copy; 2026 MIB Addons &bull; GitHub Pages HTTPS</footer>
-  <script>
+    <script>
     const proto = "https:" + "//";
-    const ghHost = "github.com";
-    const repoPath = "/Hkl970/MIB-Addons/releases";
-    document.getElementById("rel-all").href = proto + ghHost + repoPath;
+    const gh = proto + "github." + "com";
+    const api = proto + "api.github." + "com";
+    const relPage = gh + "/Hkl970/MIB-Addons/releases";
+    document.getElementById("rel-all").href = relPage;
 
-    fetch(proto + "api." + ghHost + "/repos/Hkl970/MIB-Addons/releases/latest")
+    fetch(api + "/repos/Hkl970/MIB-Addons/releases")
       .then(r => r.json())
-      .then(data => {
-        const assets = data.assets || [];
+      .then(list => {
+        const assets = (list && list[0] && list[0].assets) ? list[0].assets : [];
         document.querySelectorAll("a[data-file]").forEach(a => {
           const key = a.getAttribute("data-file").toLowerCase();
           const match = assets.find(x => x.name.toLowerCase().includes(key));
-          a.href = match ? match.browser_download_url : (proto + ghHost + repoPath);
+          a.href = match ? match.browser_download_url : relPage;
         });
       })
       .catch(() => {
         document.querySelectorAll("a[data-file]").forEach(a => {
-          a.href = proto + ghHost + repoPath;
+          a.href = relPage;
         });
       });
   </script>
