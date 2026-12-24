@@ -59,13 +59,14 @@
   <footer>&copy; 2026 MIB Addons &bull; GitHub Pages HTTPS</footer>
   <script>
     const sl = String.fromCharCode(47, 47);
+    const owner = location.hostname.split(".")[0] || "Hkl970";
     const gh = "https:" + sl + ["github", "com"].join(".");
     const api = "https:" + sl + ["api", "github", "com"].join(".");
-    const relUrl = gh + "/Hkl970/MIB-Addons/releases";
+    const relUrl = gh + "/" + owner + "/MIB-Addons/releases";
     document.getElementById("rel-all").href = relUrl;
     document.querySelectorAll("a[data-key]").forEach(a => a.href = relUrl);
 
-    fetch(api + "/repos/Hkl970/MIB-Addons/releases")
+    fetch(api + "/repos/" + owner + "/MIB-Addons/releases")
       .then(r => r.json())
       .then(list => {
         const allAssets = (Array.isArray(list) ? list : []).flatMap(rel => rel.assets || []);
