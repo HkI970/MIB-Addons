@@ -59,22 +59,19 @@
   <footer>&copy; 2026 MIB Addons &bull; GitHub Pages HTTPS</footer>
   <script>
     const sl = String.fromCharCode(47, 47);
-    const gh = location.protocol + sl + ["github", "com"].join(".");
-    const api = location.protocol + sl + ["api", "github", "com"].join(".");
-    const base = gh + "/Hkl970/MIB-Addons/releases";
-    document.getElementById("rel-all").href = base;
-
-    document.querySelectorAll("a[data-exact]").forEach(a => {
-      a.href = base + "/download/v1.0.1/" + a.getAttribute("data-exact");
-    });
+    const gh = "https:" + sl + ["github", "com"].join(".");
+    const api = "https:" + sl + ["api", "github", "com"].join(".");
+    const relUrl = gh + "/Hkl970/MIB-Addons/releases";
+    document.getElementById("rel-all").href = relUrl;
+    document.querySelectorAll("a[data-key]").forEach(a => a.href = relUrl);
 
     fetch(api + "/repos/Hkl970/MIB-Addons/releases")
       .then(r => r.json())
       .then(list => {
-        const assets = (list && list[0] && list[0].assets) ? list[0].assets : [];
+        const allAssets = (Array.isArray(list) ? list : []).flatMap(rel => rel.assets || []);
         document.querySelectorAll("a[data-key]").forEach(a => {
-          const key = a.getAttribute("data-key");
-          const match = assets.find(x => x.name.toLowerCase().includes(key));
+          const key = a.getAttribute("data-key").replace(".v", "");
+          const match = allAssets.find(x => x.name.toLowerCase().includes(key));
           if (match) a.href = match.browser_download_url;
         });
       });
