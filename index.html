@@ -33,14 +33,14 @@
         <h2>MIB_Addon_Pack (v1.31)</h2>
         <p>Központi keretrendszer és egységes felületkezelő a MIB addon családhoz.</p>
       </div>
-      <a class="btn" data-file="MIB_Addon_Pack.v1.31.zip" href="#">Letöltés (.zip)</a>
+      <a class="btn" data-file="MIB_Addon_Pack" href="#">Letöltés (.zip)</a>
     </div>
     <div class="card">
       <div>
         <h2>MIB_Amp (v1.30)</h2>
         <p>Klasszikus Winamp stílusú zenelejátszó WoW-hoz, ping-pong LCD kijelzővel, Mini móddal, YouTube Music és Spotify támogatással.</p>
       </div>
-      <a class="btn" data-file="MIB_Amp.v1.30.zip" href="#">Letöltés (.zip)</a>
+      <a class="btn" data-file="MIB_Amp.v" href="#">Letöltés (.zip)</a>
     </div>
     <div class="card">
       <div>
@@ -48,8 +48,8 @@
         <p>Háttérben futó Windows kísérőprogram és telepítő a YouTube Music / Spotify vezérléséhez és az élő LCD sávhoz.</p>
       </div>
       <div>
-        <a class="btn" data-file="MIB-Amp-Bridge.exe" href="#">Bridge Letöltése (.exe)</a>
-        <a class="btn btn-sec" data-file="MASetup.exe" href="#">MASetup Telepítő (.exe)</a>
+        <a class="btn" data-file="MIB-Amp-Bridge" href="#">Bridge Letöltése (.exe)</a>
+        <a class="btn btn-sec" data-file="MASetup" href="#">MASetup Telepítő (.exe)</a>
       </div>
     </div>
   </main>
@@ -58,11 +58,26 @@
   </div>
   <footer>&copy; 2026 MIB Addons &bull; GitHub Pages HTTPS</footer>
   <script>
-    const repo = "https://github.com/" + "Hkl970/MIB-Addons/releases";
-    document.getElementById("rel-all").href = repo;
-    document.querySelectorAll("a[data-file]").forEach(a => {
-      a.href = repo + "/download/v1.0.1/" + a.getAttribute("data-file");
-    });
+    const proto = "https:" + "//";
+    const ghHost = "github.com";
+    const repoPath = "/Hkl970/MIB-Addons/releases";
+    document.getElementById("rel-all").href = proto + ghHost + repoPath;
+
+    fetch(proto + "api." + ghHost + "/repos/Hkl970/MIB-Addons/releases/latest")
+      .then(r => r.json())
+      .then(data => {
+        const assets = data.assets || [];
+        document.querySelectorAll("a[data-file]").forEach(a => {
+          const key = a.getAttribute("data-file").toLowerCase();
+          const match = assets.find(x => x.name.toLowerCase().includes(key));
+          a.href = match ? match.browser_download_url : (proto + ghHost + repoPath);
+        });
+      })
+      .catch(() => {
+        document.querySelectorAll("a[data-file]").forEach(a => {
+          a.href = proto + ghHost + repoPath;
+        });
+      });
   </script>
 </body>
 </html>
