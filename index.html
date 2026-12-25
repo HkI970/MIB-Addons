@@ -30,17 +30,17 @@
   <main class="wrap">
     <div class="card">
       <div>
-        <h2>MIB_Addon_Pack (v1.31)</h2>
+        <h2 data-ver-key="addon_pack" data-label="MIB_Addon_Pack">MIB_Addon_Pack (v1.32)</h2>
         <p>Központi keretrendszer és egységes felületkezelő a MIB addon családhoz.</p>
       </div>
-      <a class="btn" data-key="addon_pack" data-exact="MIB_Addon_Pack.v1.31.zip" href="#">Letöltés (.zip)</a>
+      <a class="btn" data-key="addon_pack" href="#">Letöltés (.zip)</a>
     </div>
     <div class="card">
       <div>
-        <h2>MIB_Amp (v1.30)</h2>
+        <h2 data-ver-key="mib_amp" data-label="MIB_Amp">MIB_Amp (v1.30)</h2>
         <p>Klasszikus Winamp stílusú zenelejátszó WoW-hoz, ping-pong LCD kijelzővel, Mini móddal, YouTube Music és Spotify támogatással.</p>
       </div>
-      <a class="btn" data-key="mib_amp.v" data-exact="MIB_Amp.v1.30.zip" href="#">Letöltés (.zip)</a>
+      <a class="btn" data-key="mib_amp.v" href="#">Letöltés (.zip)</a>
     </div>
     <div class="card">
       <div>
@@ -48,8 +48,8 @@
         <p>Háttérben futó Windows kísérőprogram és telepítő a YouTube Music / Spotify vezérléséhez és az élő LCD sávhoz.</p>
       </div>
       <div>
-        <a class="btn" data-key="bridge" data-exact="MIB-Amp-Bridge.exe" href="#">Bridge Letöltése (.exe)</a>
-        <a class="btn btn-sec" data-key="masetup" data-exact="MASetup.exe" href="#">MASetup Telepítő (.exe)</a>
+        <a class="btn" data-key="bridge" href="#">Bridge Letöltése (.exe)</a>
+        <a class="btn btn-sec" data-key="masetup" href="#">MASetup Telepítő (.exe)</a>
       </div>
     </div>
   </main>
@@ -74,6 +74,13 @@
           const key = a.getAttribute("data-key").replace(".v", "");
           const match = allAssets.find(x => x.name.toLowerCase().includes(key));
           if (match) a.href = match.browser_download_url;
+        });
+        document.querySelectorAll("h2[data-ver-key]").forEach(h => {
+          const key = h.getAttribute("data-ver-key");
+          const label = h.getAttribute("data-label");
+          const match = allAssets.find(x => x.name.toLowerCase().includes(key));
+          const ver = match && match.name.match(/(v\d+\.\d+)/i);
+          if (ver) h.textContent = label + " (" + ver[1] + ")";
         });
       });
   </script>
